@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lado - 4 Months of Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #4a1942 50%, #0f0f23 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            animation: float-up linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #f8b500;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .hero .date-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            color: #ffd700;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Countdown Timer */
+        .countdown-section {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        .countdown-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #ff9a9e;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 25px 20px;
+            min-width: 100px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .countdown-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b9d;
+            display: block;
+        }
+
+        .countdown-item .label {
+            font-size: 0.9rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Love Letter Section */
+        .letter-section {
+            padding: 60px 20px;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '💌';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .letter-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            margin-bottom: 25px;
+        }
+
+        .letter-card p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .letter-card .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #f8b500;
+            margin-top: 30px;
+        }
+
+        /* Memory Timeline */
+        .timeline-section {
+            padding: 60px 20px;
+            animation: fadeIn 2s ease-out 1.5s both;
+        }
+
+        .timeline-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ff9a9e;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #ff6b9d, #f8b500, #ff6b9d);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding: 25px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border-left: 3px solid #ff6b9d;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.6);
+        }
+
+        .timeline-item .time {
+            font-size: 0.85rem;
+            color: #f8b500;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .timeline-item .event {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Reasons I Love You */
+        .reasons-section {
+            padding: 60px 20px;
+            animation: fadeIn 2s ease-out 2s both;
+        }
+
+        .reasons-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ff9a9e;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: default;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.2);
+            border-color: rgba(255, 107, 157, 0.3);
+        }
+
+        .reason-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .reason-card h3 {
+            font-size: 1.1rem;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        .reason-card p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Interactive Heart Button */
+        .heart-section {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 2s ease-out 2.5s both;
+        }
+
+        .big-heart {
+            font-size: 8rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 100, 0.5));
+        }
+
+        .big-heart:hover {
+            transform: scale(1.2);
+        }
+
+        .big-heart:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        .heart-message {
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .heart-message.show {
+            opacity: 1;
+        }
+
+        /* ========================================== */
+        /* FIXED PHOTO SECTION - NO MORE SIZE ISSUES */
+        /* ========================================== */
+        .photo-section {
+            padding: 60px 20px;
+            animation: fadeIn 2s ease-out 3s both;
+        }
+
+        .photo-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ff9a9e;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            height: 280px;          /* Fixed height for all frames */
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: #1a0a2e;
+            transition: all 0.3s;
+        }
+
+        .photo-frame:hover {
+            border-color: #ff6b9d;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;      /* Crops to fill, keeps aspect ratio */
+            object-position: center; /* Centers the crop */
+            display: block;
+        }
+
+        /* Placeholder style for empty frames */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        .photo-placeholder .placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .photo-placeholder p {
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeIn 2s ease-out 3.5s both;
+        }
+
+        .footer p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #f8b500;
+            margin-bottom: 10px;
+        }
+
+        .footer .sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #888;
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: sparkle-anim 1s ease-out forwards;
+        }
+
+        @keyframes sparkle-anim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a0a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4a1942;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6b9d;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 3rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .letter-card { padding: 30px 20px; }
+            .countdown-item { min-width: 70px; padding: 15px 10px; }
+            .countdown-item .number { font-size: 1.8rem; }
+            .photo-frame { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>For My Lado</h1>
+            <p class="subtitle">My Childhood Love, My Forever</p>
+            <div class="date-badge">🎉 4 Months of Us 🎉</div>
+        </section>
+
+        <!-- Countdown Timer -->
+        <section class="countdown-section">
+            <h2>Time We've Been Together</h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">0</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="hours">0</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">0</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">0</span>
+                    <span class="label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter -->
+        <section class="letter-section">
+            <div class="letter-card">
+                <h2>My Dearest Lado,</h2>
+                <p>
+                    Four months ago, I never imagined my life could feel this complete. You walked into my world — or rather, you were always there, my childhood love, waiting for the right moment to bloom into something beautiful.
+                </p>
+                <p>
+                    You do everything for me. You take care of me in ways I never knew I needed. When I'm lost, you find me. When I'm tired, you lift me up. When I'm happy, you make it brighter. You are my safe place, my home, my peace.
+                </p>
+                <p>
+                    Every morning I wake up grateful that you're mine. Every night I fall asleep thinking of your smile. You make the ordinary moments feel like magic, and the difficult days feel survivable.
+                </p>
+                <p>
+                    This is just the beginning, Lado. I promise to love you more with every passing day, to cherish every moment, and to never take your love for granted. You are my favorite person, my best friend, and the love of my life.
+                </p>
+                <p>
+                    Happy 4 months, my love. Here's to forever.
+                </p>
+                <div class="signature">Yours Always & Forever 💕</div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="timeline-section">
+            <h2>Our Beautiful Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">The Beginning 💫</div>
+                    <div class="event">The day our story officially began. From childhood friends to something more beautiful than words can describe.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">Month 1 🌱</div>
+                    <div class="event">Learning each other's rhythms. Every conversation felt like coming home. You were already my favorite person.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">Month 2 🌸</div>
+                    <div class="event">Falling deeper. Your care, your patience, your love — I realized I was the luckiest person alive.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">Month 3 🌻</div>
+                    <div class="event">Through ups and downs, you never left my side. You proved that real love isn't just words — it's actions, every single day.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">Month 4 & Beyond 🌟</div>
+                    <div class="event">Four months of pure love, and this is only the first chapter. I can't wait to write the rest of our story with you.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons -->
+        <section class="reasons-section">
+            <h2>Why I Love You</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="icon">🤗</span>
+                    <h3>Your Care</h3>
+                    <p>You take care of me like no one else ever has. Every small gesture means the world.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="icon">😊</span>
+                    <h3>Your Smile</h3>
+                    <p>Your smile is the first thing I think of in the morning and the last thing at night.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="icon">💪</span>
+                    <h3>Your Strength</h3>
+                    <p>You handle everything with such grace. You inspire me to be a better person every day.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="icon">🎵</span>
+                    <h3>Your Voice</h3>
+                    <p>Hearing you talk is my favorite sound. You could read a dictionary and I'd listen happily.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="icon">🌙</span>
+                    <h3>Your Presence</h3>
+                    <p>Just being near you makes everything better. You're my calm in every storm.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="icon">✨</span>
+                    <h3>Your Heart</h3>
+                    <p>You have the most beautiful soul. You love so purely, so completely — I'm in awe of you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Heart -->
+        <section class="heart-section">
+            <div class="big-heart" id="bigHeart">❤️</div>
+            <p class="heart-message" id="heartMessage">Click the heart! 💕</p>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PHOTO SECTION - JUST CHANGE FILENAMES BELOW -->
+        <!-- ========================================== -->
+        <section class="photo-section">
+            <h2>Our Memories</h2>
+            <div class="photo-grid">
+
+                <!-- PHOTO 1: Change "photo1.jpg" to your actual filename -->
+                <div class="photo-frame">
+                    <img src="1st.jpeg" alt="Our first date">
+                </div>
+
+                <!-- PHOTO 2: Change "photo2.jpg" to your actual filename -->
+                <div class="photo-frame">
+                    <img src="2nd.jpeg" alt="Her beautiful smile">
+                </div>
+
+                <!-- PHOTO 3: Change "photo3.jpg" to your actual filename -->
+                <div class="photo-frame">
+                    <img src="3rd.jpeg" alt="Us together">
+                </div>
+
+                <!-- PHOTO 4: Change "photo4.jpg" to your actual filename -->
+                <div class="photo-frame">
+                    <img src="4th.jpeg" alt="Favorite memory">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>I Love You, Lado</p>
+            <p class="sub">To infinity and beyond 💫</p>
+        </footer>
+    </div>
+
+    <script>
+        // Floating Hearts Generator
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💖', '💕', '💗', '💝', '💘'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 12000);
+        }
+
+        setInterval(createHeart, 800);
+        for (let i = 0; i < 15; i++) createHeart();
+
+        // ==========================================
+        // SET YOUR ANNIVERSARY DATE HERE
+        // ==========================================
+        // Replace '2026-02-27' with your actual date
+        // Format: 'YYYY-MM-DD'
+        // Example: '2026-02-27' means February 27, 2026
+        const startDate = new Date('2026-02-27');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Interactive Heart
+        const messages = [
+            "I love you more than words can say! 💕",
+            "You're my everything, Lado! 🌟",
+            "Forever isn't long enough with you! 💫",
+            "You make my heart skip a beat! 💓",
+            "I'm so lucky to have you! 🍀",
+            "You're my dream come true! ✨",
+            "Every day with you is a gift! 🎁",
+            "My heart beats only for you! 💗"
+        ];
+
+        let messageIndex = 0;
+        const bigHeart = document.getElementById('bigHeart');
+        const heartMessage = document.getElementById('heartMessage');
+
+        bigHeart.addEventListener('click', function(e) {
+            heartMessage.textContent = messages[messageIndex];
+            heartMessage.classList.add('show');
+            messageIndex = (messageIndex + 1) % messages.length;
+
+            // Create sparkle effect
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.fontSize = '2rem';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+
+            // Burst of mini hearts
+            for (let i = 0; i < 8; i++) {
+                const miniHeart = document.createElement('div');
+                miniHeart.innerHTML = '❤️';
+                miniHeart.style.position = 'fixed';
+                miniHeart.style.left = e.clientX + 'px';
+                miniHeart.style.top = e.clientY + 'px';
+                miniHeart.style.fontSize = '1.5rem';
+                miniHeart.style.pointerEvents = 'none';
+                miniHeart.style.zIndex = '100';
+                miniHeart.style.transition = 'all 1s ease-out';
+                document.body.appendChild(miniHeart);
+
+                const angle = (Math.PI * 2 * i) / 8;
+                const distance = 100 + Math.random() * 50;
+
+                setTimeout(() => {
+                    miniHeart.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`;
+                    miniHeart.style.opacity = '0';
+                }, 10);
+
+                setTimeout(() => miniHeart.remove(), 1000);
+            }
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .reason-card, .photo-frame').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
